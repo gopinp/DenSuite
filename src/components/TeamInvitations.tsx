@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useState, type FormEvent } from "react";
+import { Fragment, useCallback, useEffect, useMemo, useState, type FormEvent } from "react";
 import { getKeycloak, initializeKeycloak } from "../lib/keycloak";
 
 type TeamInvitation = {
@@ -17,6 +17,12 @@ type TeamInvitation = {
   redeemedBy: string | null;
   status: "ACTIVE" | "USED" | "EXPIRED" | "REVOKED";
   code: string | null;
+};
+
+type InvitationGroup = {
+  key: string;
+  current: TeamInvitation;
+  history: TeamInvitation[];
 };
 
 const apiBase = process.env.NEXT_PUBLIC_DENTSTAFF_API_URL ?? "http://localhost:8085";
@@ -48,6 +54,7 @@ export default function TeamInvitations({
   const [editNumber, setEditNumber] = useState("");
   const [saving, setSaving] = useState(false);
   const [reload, setReload] = useState(0);
+  const [expandedHistory, setExpandedHistory] = useState<Record<string, boolean>>({});
 
   const authorizedFetch = useCallback(async (path: string, init: RequestInit = {}) => {
     await initializeKeycloak();
@@ -71,6 +78,7 @@ export default function TeamInvitations({
         if (!response.ok) throw new Error(result.message ?? "Invitations could not be loaded.");
         if (active) {
           setInvitations((result as TeamInvitation[]).filter((item) => item.kind === kind));
+          setExpandedHistory({});
         }
       } catch (error) {
         if (active) {
@@ -158,12 +166,38 @@ export default function TeamInvitations({
     }
   }
 
+  const groupedInvitations = useMemo(() => {
+    const groups: InvitationGroup[] = [];
+    const groupIndex = new Map<string, number>();
+    invitations.forEach((invitation) => {
+      const identityParts = [
+        invitation.practiceName ?? "",
+        invitation.email ?? "",
+        invitation.employeeNumber ?? "",
+        invitation.jobRole ?? "",
+      ];
+      const hasIdentity = identityParts.some((part) => part.length > 0);
+      const key = hasIdentity ? identityParts.join("|").toLowerCase() : invitation.id;
+      const existingIndex = groupIndex.get(key);
+      if (existingIndex === undefined) {
+        groupIndex.set(key, groups.length);
+        groups.push({ key, current: invitation, history: [] });
+      } else {
+        groups[existingIndex].history.push(invitation);
+      }
+    });
+    return groups;
+  }, [invitations]);
+
   return (
     <section className="space-y-4">
       <div>
         <h2 className="text-lg font-semibold text-slate-900">{title}</h2>
         <p className="mt-1 text-sm text-slate-600">
           View, regenerate, edit or revoke the codes you have shared.
+        </p>
+        <p className="mt-1 text-xs text-slate-500">
+          Latest invitation is shown first. Older regenerated or revoked codes are kept in history.
         </p>
       </div>
 
@@ -250,74 +284,133 @@ export default function TeamInvitations({
               </tr>
             </thead>
             <tbody className="divide-y divide-slate-100">
-              {invitations.map((invitation) => (
-                <tr key={invitation.id}>
-                  <td className="px-4 py-4">
-                    <strong className="block text-slate-900">{invitation.email ?? "—"}</strong>
-                    <span className="text-xs text-slate-500">
-                      {roleLabels[invitation.jobRole ?? ""] ?? "Employee"} · {invitation.practiceName ?? "—"}
-                    </span>
-                  </td>
-                  <td className="px-4 py-4 font-mono text-xs text-slate-700">
-                    {invitation.employeeNumber ?? "—"}
-                  </td>
-                  <td className="px-4 py-4">
-                    <span
-                      className={`rounded-full px-2.5 py-1 text-xs font-semibold ${
-                        invitation.status === "ACTIVE"
-                          ? "bg-emerald-50 text-emerald-800"
-                          : "bg-slate-100 text-slate-600"
-                      }`}
-                    >
-                      {invitation.status.toLowerCase()}
-                    </span>
-                  </td>
-                  <td className="px-4 py-4 font-mono text-xs">
-                    {invitation.code ? (
-                      <span className="flex items-center gap-2">
-                        <code className="select-all font-semibold text-violet-800">{invitation.code}</code>
-                        <button
-                          className="link-button"
-                          onClick={() => void copyCode(invitation.code as string)}
-                          type="button"
-                        >
-                          Copy
-                        </button>
+              {groupedInvitations.map((group) => (
+                <Fragment key={group.current.id}>
+                  <tr>
+                    <td className="px-4 py-4">
+                      <strong className="block text-slate-900">{group.current.email ?? "—"}</strong>
+                      <span className="text-xs text-slate-500">
+                        {roleLabels[group.current.jobRole ?? ""] ?? "Employee"} · {group.current.practiceName ?? "—"}
                       </span>
-                    ) : (
-                      <span className="text-slate-400">Not retrievable</span>
-                    )}
-                  </td>
-                  <td className="px-4 py-4 text-slate-600">
-                    {invitation.expiresAt ? new Date(invitation.expiresAt).toLocaleString("en-GB") : "—"}
-                  </td>
-                  <td className="px-4 py-4 text-slate-600">{invitation.redeemedBy ?? "—"}</td>
-                  <td className="px-4 py-4 text-right">
-                    {invitation.status !== "USED" && (
-                      <div className="flex justify-end gap-3">
-                        <button
-                          className="link-button"
-                          onClick={() => void regenerate(invitation)}
-                          type="button"
-                        >
-                          Regenerate &amp; resend
-                        </button>
-                        <button className="link-button" onClick={() => startEdit(invitation)} type="button">
-                          Edit
-                        </button>
-                        {invitation.status === "ACTIVE" && (
+                    </td>
+                    <td className="px-4 py-4 font-mono text-xs text-slate-700">
+                      {group.current.employeeNumber ?? "—"}
+                    </td>
+                    <td className="px-4 py-4">
+                      <span
+                        className={`rounded-full px-2.5 py-1 text-xs font-semibold ${
+                          group.current.status === "ACTIVE"
+                            ? "bg-emerald-50 text-emerald-800"
+                            : "bg-slate-100 text-slate-600"
+                        }`}
+                      >
+                        {group.current.status.toLowerCase()}
+                      </span>
+                    </td>
+                    <td className="px-4 py-4 font-mono text-xs">
+                      {group.current.code ? (
+                        <span className="flex items-center gap-2">
+                          <code className="select-all font-semibold text-violet-800">{group.current.code}</code>
                           <button
-                            className="link-button text-rose-700"
-                            onClick={() => void revoke(invitation)}
+                            className="link-button"
+                            onClick={() => void copyCode(group.current.code as string)}
                             type="button"
                           >
-                            Revoke
+                            Copy
                           </button>
+                        </span>
+                      ) : (
+                        <span className="text-slate-400">Not retrievable</span>
+                      )}
+                    </td>
+                    <td className="px-4 py-4 text-slate-600">
+                      {group.current.expiresAt ? new Date(group.current.expiresAt).toLocaleString("en-GB") : "—"}
+                    </td>
+                    <td className="px-4 py-4 text-slate-600">{group.current.redeemedBy ?? "—"}</td>
+                    <td className="px-4 py-4 text-right">
+                      {group.current.status !== "USED" && (
+                        <div className="flex justify-end gap-3">
+                          <button
+                            className="link-button"
+                            onClick={() => void regenerate(group.current)}
+                            type="button"
+                          >
+                            Regenerate &amp; resend
+                          </button>
+                          <button className="link-button" onClick={() => startEdit(group.current)} type="button">
+                            Edit
+                          </button>
+                          {group.current.status === "ACTIVE" && (
+                            <button
+                              className="link-button text-rose-700"
+                              onClick={() => void revoke(group.current)}
+                              type="button"
+                            >
+                              Revoke
+                            </button>
+                          )}
+                        </div>
+                      )}
+                    </td>
+                  </tr>
+                  {group.history.length > 0 && (
+                    <tr className="bg-slate-50/40">
+                      <td className="px-4 py-2" colSpan={7}>
+                        <button
+                          className="link-button text-xs"
+                          onClick={() => setExpandedHistory((value) => ({
+                            ...value,
+                            [group.key]: !value[group.key],
+                          }))}
+                          type="button"
+                        >
+                          {expandedHistory[group.key]
+                            ? `Hide history (${group.history.length})`
+                            : `Show history (${group.history.length})`}
+                        </button>
+                      </td>
+                    </tr>
+                  )}
+                  {expandedHistory[group.key] && group.history.map((history) => (
+                    <tr key={history.id} className="bg-slate-50/40">
+                      <td className="px-4 py-3">
+                        <strong className="block text-slate-700">{history.email ?? "—"}</strong>
+                        <span className="text-xs text-slate-500">
+                          {roleLabels[history.jobRole ?? ""] ?? "Employee"} · {history.practiceName ?? "—"}
+                        </span>
+                      </td>
+                      <td className="px-4 py-3 font-mono text-xs text-slate-600">
+                        {history.employeeNumber ?? "—"}
+                      </td>
+                      <td className="px-4 py-3">
+                        <span className="rounded-full bg-slate-100 px-2.5 py-1 text-xs font-semibold text-slate-600">
+                          {history.status.toLowerCase()}
+                        </span>
+                      </td>
+                      <td className="px-4 py-3 font-mono text-xs">
+                        {history.code ? (
+                          <span className="flex items-center gap-2">
+                            <code className="select-all text-slate-700">{history.code}</code>
+                            <button
+                              className="link-button"
+                              onClick={() => void copyCode(history.code as string)}
+                              type="button"
+                            >
+                              Copy
+                            </button>
+                          </span>
+                        ) : (
+                          <span className="text-slate-400">Not retrievable</span>
                         )}
-                      </div>
-                    )}
-                  </td>
-                </tr>
+                      </td>
+                      <td className="px-4 py-3 text-slate-500">
+                        {history.expiresAt ? new Date(history.expiresAt).toLocaleString("en-GB") : "—"}
+                      </td>
+                      <td className="px-4 py-3 text-slate-500">{history.redeemedBy ?? "—"}</td>
+                      <td className="px-4 py-3 text-right text-xs text-slate-500">History</td>
+                    </tr>
+                  ))}
+                </Fragment>
               ))}
             </tbody>
           </table>
