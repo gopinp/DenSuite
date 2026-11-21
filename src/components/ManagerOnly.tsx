@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { getKeycloak, initializeKeycloak } from "../lib/keycloak";
+import { hasAnyRealmRole, initializeKeycloak } from "../lib/keycloak";
 
 /** Renders its children only for practice owners and practice managers. */
 export default function ManagerOnly({ children }: { children: React.ReactNode }) {
@@ -10,11 +10,10 @@ export default function ManagerOnly({ children }: { children: React.ReactNode })
   useEffect(() => {
     initializeKeycloak()
       .then(() => {
-        const keycloak = getKeycloak();
-        setAllowed(keycloak.hasRealmRole("EMPLOYER") || keycloak.hasRealmRole("PRACTICE_MANAGER"));
+        setAllowed(hasAnyRealmRole("EMPLOYER") || hasAnyRealmRole("PRACTICE_MANAGER"));
       })
       .catch(() => setAllowed(false));
   }, []);
 
-  return allowed ? <>{children}</> : null;
+  return allowed ? children : null;
 }

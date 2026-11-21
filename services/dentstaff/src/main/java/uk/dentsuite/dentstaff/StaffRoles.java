@@ -12,7 +12,7 @@ import java.util.regex.Pattern;
 final class StaffRoles {
 
     static final Set<String> EMPLOYEE_ROLES =
-            Set.of("DENTIST", "DENTAL_NURSE", "HEAD_NURSE", "DENTAL_RECEPTIONIST");
+            Set.of("DENTIST", "DENTAL_NURSE", "TRAINEE_DENTAL_NURSE", "HEAD_NURSE", "DENTAL_RECEPTIONIST");
 
     private static final Pattern GDC_PATTERN = Pattern.compile("\\d{5,6}");
 
@@ -50,6 +50,17 @@ final class StaffRoles {
             statement.setObject(2, practiceId);
             try (ResultSet result = statement.executeQuery()) {
                 return result.next() && result.getBoolean(1);
+            }
+        }
+    }
+
+    static void lockPractice(Connection connection, UUID practiceId) throws SQLException {
+        try (PreparedStatement statement = connection.prepareStatement("SELECT id FROM practices WHERE id = ? FOR UPDATE")) {
+            statement.setObject(1, practiceId);
+            try (ResultSet result = statement.executeQuery()) {
+                if (!result.next()) {
+                    throw new SQLException("Practice not found while locking head nurse assignment.");
+                }
             }
         }
     }

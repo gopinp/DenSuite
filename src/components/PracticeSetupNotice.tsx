@@ -2,7 +2,8 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import { getKeycloak, initializeKeycloak } from "../lib/keycloak";
+import { getKeycloak, hasAnyRealmRole, initializeKeycloak } from "../lib/keycloak";
+import { readPracticeResponse } from "../lib/practice-response";
 
 const apiBase = process.env.NEXT_PUBLIC_DENTSTAFF_API_URL ?? "http://localhost:8085";
 
@@ -16,7 +17,7 @@ export default function PracticeSetupNotice() {
       try {
         await initializeKeycloak();
         const keycloak = getKeycloak();
-        if (!keycloak.hasRealmRole("EMPLOYER")) {
+        if (!hasAnyRealmRole("EMPLOYER")) {
           if (active) setNotice("hidden");
           return;
         }
@@ -24,11 +25,8 @@ export default function PracticeSetupNotice() {
         const response = await fetch(`${apiBase}/api/v1/accounts/practices`, {
           headers: { Authorization: `Bearer ${keycloak.token}` },
         });
-        const result = await response.json();
-        if (!response.ok) {
-          throw new Error(result.message ?? "Your practice setup status could not be loaded.");
-        }
-        if (active) setNotice(result.practices?.length ? "hidden" : "setup");
+        const result = await readPracticeResponse<{ practices: unknown[] }>(response);
+        if (active) setNotice(result.practices.length ? "hidden" : "setup");
       } catch (error) {
         if (active) {
           setMessage(error instanceof Error

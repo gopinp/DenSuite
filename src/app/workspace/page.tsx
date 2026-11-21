@@ -35,7 +35,7 @@ const modules: {
     status: "2 items to review",
   },
   {
-    name: "Den Roaster",
+    name: "Den Rota",
     product: "Team rota",
     description: "Plan weekly nurse and reception cover.",
     href: "/hr/rota",

@@ -1,8 +1,10 @@
 "use client";
 
 import { useCallback, useEffect, useState, type FormEvent } from "react";
-import { getKeycloak, initializeKeycloak } from "../../../lib/keycloak";
+import { getKeycloak, hasAnyRealmRole, initializeKeycloak } from "../../../lib/keycloak";
 import TeamInvitations from "../../../components/TeamInvitations";
+import PracticeWeeklySchedule from "../../../components/PracticeWeeklySchedule";
+import { readPracticeResponse } from "../../../lib/practice-response";
 
 type Practice = {
   id: string;
@@ -55,6 +57,7 @@ export default function PracticesPage() {
   const [invitation, setInvitation] = useState<Invitation | null>(null);
   const [message, setMessage] = useState("");
   const [loading, setLoading] = useState(true);
+  const [practiceLoadError, setPracticeLoadError] = useState("");
   const [submitting, setSubmitting] = useState(false);
   const [accessAllowed, setAccessAllowed] = useState(false);
   const [isOwner, setIsOwner] = useState(false);
@@ -66,11 +69,7 @@ export default function PracticesPage() {
     const response = await fetch(`${apiBase}/api/v1/accounts/practices`, {
       headers: { Authorization: `Bearer ${keycloak.token}` },
     });
-    const result = await response.json();
-    if (!response.ok) {
-      throw new Error(result.message ?? "Practices could not be loaded.");
-    }
-    const practiceResult = result as PracticesResult;
+    const practiceResult = await readPracticeResponse<PracticesResult>(response);
     const loaded = practiceResult.practices;
     setPracticeSetup(practiceResult.practiceSetup);
     setPractices(loaded);
@@ -83,9 +82,8 @@ export default function PracticesPage() {
     async function initialize() {
       try {
         await initializeKeycloak();
-        const keycloak = getKeycloak();
-        const owner = keycloak.hasRealmRole("EMPLOYER");
-        const manager = keycloak.hasRealmRole("PRACTICE_MANAGER");
+        const owner = hasAnyRealmRole("EMPLOYER");
+        const manager = hasAnyRealmRole("PRACTICE_MANAGER");
         if (!owner && !manager) {
           setMessage("Practice setup is available to practice owners and managers.");
           return;
@@ -94,13 +92,25 @@ export default function PracticesPage() {
         setIsOwner(owner);
         await loadPractices();
       } catch (error) {
-        setMessage(error instanceof Error ? error.message : "Practices could not be loaded.");
+        setPracticeLoadError(error instanceof Error ? error.message : "Practices could not be loaded.");
       } finally {
         setLoading(false);
       }
     }
     void initialize();
   }, [loadPractices]);
+
+  async function retryPractices() {
+    setLoading(true);
+    setPracticeLoadError("");
+    try {
+      await loadPractices();
+    } catch (error) {
+      setPracticeLoadError(error instanceof Error ? error.message : "Practices could not be loaded.");
+    } finally {
+      setLoading(false);
+    }
+  }
 
   async function addPractice(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -244,6 +254,12 @@ export default function PracticesPage() {
 
         {loading ? (
           <p className="text-sm text-slate-500" role="status">Loading your practice details…</p>
+        ) : practiceLoadError ? (
+          <div className="rounded-xl border border-amber-200 bg-amber-50 p-4 text-sm text-amber-950" role="alert">
+            <p>{practiceLoadError}</p>
+            <p className="mt-2">We could not confirm your practice locations. This does not mean they have been deleted.</p>
+            {accessAllowed && <button className="mt-3 font-semibold text-violet-700 underline" onClick={() => void retryPractices()} type="button">Retry loading practices</button>}
+          </div>
         ) : !accessAllowed ? (
           <p className="rounded-xl border border-amber-200 bg-amber-50 p-4 text-sm text-amber-950" role="alert">
             {message || "You do not have access to practice setup."}
@@ -284,6 +300,7 @@ export default function PracticesPage() {
                         {[practice.addressLine1, practice.addressLine2, practice.city, practice.region,
                           practice.postcode, practice.country].filter(Boolean).join(", ") || "Address not available"}
                       </p>
+                      <PracticeWeeklySchedule practiceId={practice.id} practiceName={practice.name} />
                     </article>
                   ))}
                 </div>
@@ -412,7 +429,7 @@ export default function PracticesPage() {
                 <h2 className="text-xl font-semibold text-slate-900">Add colleagues</h2>
                 <p className="mt-2 text-sm leading-6 text-slate-600">
                   Create a registration code for a dentist, dental nurse or dental receptionist on the{" "}
-                  <a className="font-semibold text-violet-700 underline" href="/hr/employees">Employees page</a>.
+                  <a className="font-semibold text-violet-700 underline" href="/hr/employees/manage">Employees page</a>.
                 </p>
               </section>
             )}

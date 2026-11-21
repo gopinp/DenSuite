@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { getKeycloak, initializeKeycloak } from "../lib/keycloak";
+import { hasAnyRealmRole, initializeKeycloak } from "../lib/keycloak";
 
 export default function ManagePracticesLabel() {
   const [singular, setSingular] = useState(false);
@@ -9,9 +9,8 @@ export default function ManagePracticesLabel() {
   useEffect(() => {
     initializeKeycloak()
       .then(() => {
-        const keycloak = getKeycloak();
         setSingular(
-          keycloak.hasRealmRole("PRACTICE_MANAGER") && !keycloak.hasRealmRole("EMPLOYER"),
+          hasAnyRealmRole("PRACTICE_MANAGER") && !hasAnyRealmRole("EMPLOYER"),
         );
       })
       .catch(() => setSingular(false));

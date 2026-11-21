@@ -4,7 +4,7 @@ Den Suite is a connected workspace for dental practices. The portal brings four 
 
 - **Den Staff** — employee profiles and holiday requests.
 - **Den Stock** — practice consumables and stock management.
-- **Den Roaster** — weekly nurse and reception rotas.
+- **Den Rota** — weekly nurse and reception rotas.
 - **Den OS** — the main dental practice and clinical software.
 
 ## Monorepo layout
@@ -21,7 +21,51 @@ infra/postgres/         Local database initialisation
 compose.yaml            Local PostgreSQL and service stack
 ```
 
-Each backend service owns a separate PostgreSQL database. They currently expose a small service-info endpoint to establish independent service boundaries; product APIs, authentication, and clinical workflows are not implemented yet.
+Each backend service owns a separate PostgreSQL database. Den Staff currently hosts the authenticated staff, leave, overtime, practice and rota APIs; the other product services remain prototypes.
+
+## Shared rota and leave APIs
+
+The web portal and future mobile clients can call Den Staff with a Keycloak bearer token. Rota
+managers (practice owners, assigned managers and head nurses) can request
+`POST /api/v1/rotas/{monday}/suggestions?practiceId={id}` with `{}` for a preview using the
+practice's opening days, all dentists and two reception colleagues per day. The response has
+`plan` and `warnings`; it does not save or publish the rota. To specify coverage, provide
+`{"days":[{"date":"YYYY-MM-DD","dentistIds":["uuid"],"receptionRequired":1}]}` for every
+configured working day. Use `GET /api/v1/rotas/{monday}` and `PUT /api/v1/rotas/{monday}`
+to view and save/publish the plan with its revision. Assignments use approved leave and agreed
+part-time days; the head nurse is left for a manager to assign.
+
+Owners and practice managers configure working days, opening and closing times, and optional
+lunch boundaries together in practice settings. For a day with lunch boundaries, opening is
+the AM start and closing is the PM end. Copying times copies all four fields. The combined
+`GET`/`PUT /api/v1/practice-schedules/{practiceId}` API returns `days` and `periods`; submitting
+both arrays replaces them atomically. A working day without a period remains a full-day-only
+day. Legacy schedule clients omitting `periods` retain their existing settings, and the
+separate `GET`/`PUT /api/v1/rota-periods/{practiceId}` remains available with
+`{"days":[{"dayOfWeek":1,"amStart":"08:30","amEnd":"12:30","pmStart":"13:00","pmEnd":"17:30"}]}`.
+The times must fit within opening hours without overlapping; gaps and overnight opening are
+supported. Days without valid times cannot use half-day assignments or leave. The combined
+save validates the new schedule and periods together; the legacy schedule-only save rejects
+opening-hour changes that invalidate saved periods.
+Colleagues in the practice can read the settings; only the owner and practice manager can edit.
+The gap between AM end and PM start is the configurable lunch break for that day; it may be
+30 minutes, one hour, another duration, or zero.
+
+Each rota assignment accepts `period` as `FULL_DAY`, `AM`, or `PM`; an omitted period is
+full-day for compatibility. Separate AM and PM assignments may be made for the same colleague.
+Coverage and approved leave conflicts are checked for each period, while suggestions remain
+full-day and exclude anyone with any approved leave that day. Saved half-day assignments
+snapshot the configured times so published rotas flag later time changes.
+
+`POST /api/v1/leave` accepts `dayPeriod` (`FULL_DAY`, `AM`, or `PM`, default `FULL_DAY`).
+Half-day requests must be for one date and the service computes and stores their hours using
+the configured period, rounded to two decimal hours. Existing leave remains full-day and stored
+hours are not recalculated when settings change. Full-day requests retain their supplied hours.
+
+`GET /api/v1/leave/me` returns personal leave and overtime balances.
+`GET /api/v1/leave/balances?practiceId={id}` returns current-year colleague balances for
+owners and practice managers. These values include approved bookings and use the same
+cross-year handling as the portal.
 
 ## Run the web portal
 

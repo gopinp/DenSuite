@@ -169,7 +169,7 @@ public class TeamInvitationResource {
                 if (!existing.practiceManager() && !EMPLOYEE_JOB_ROLES.contains(jobRole)) {
                     connection.rollback();
                     return error(Response.Status.BAD_REQUEST,
-                            "Choose Dentist, Dental nurse or Dental receptionist.");
+                            "Choose a valid colleague role.");
                 }
 
                 try (PreparedStatement statement = connection.prepareStatement(
@@ -181,10 +181,13 @@ public class TeamInvitationResource {
                 }
 
                 String employeeNumber = requestedNumber != null ? requestedNumber : existing.employeeNumber();
-                if (jobRole.equals("HEAD_NURSE") && StaffRoles.headNurseExists(connection, existing.practiceId())) {
-                    connection.rollback();
-                    return error(Response.Status.CONFLICT,
-                            "This practice already has a head nurse (or a pending head nurse invitation).");
+                if (jobRole.equals("HEAD_NURSE")) {
+                    StaffRoles.lockPractice(connection, existing.practiceId());
+                    if (StaffRoles.headNurseExists(connection, existing.practiceId())) {
+                        connection.rollback();
+                        return error(Response.Status.CONFLICT,
+                                "This practice already has a head nurse (or a pending head nurse invitation).");
+                    }
                 }
                 if (employeeNumber != null
                         && EmployeeNumbers.isTaken(connection, scope.groupId(), employeeNumber)) {

@@ -228,7 +228,7 @@ export default function HomePage() {
                   placeholder="5 or 6 digits"
                   value={gdcNumber}
                 />
-                <small>Required for dentists and dental nurses (including head nurses).</small>
+                <small>Required for dentists and qualified dental nurses (including head nurses); optional for trainee nurses and receptionists.</small>
               </div>
             )}
 

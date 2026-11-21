@@ -31,7 +31,8 @@ const roleLabels: Record<string, string> = {
   PRACTICE_MANAGER: "Practice manager",
   DENTIST: "Dentist",
   DENTAL_NURSE: "Dental nurse",
-  HEAD_NURSE: "Head nurse",
+  TRAINEE_DENTAL_NURSE: "Trainee dental nurse",
+  HEAD_NURSE: "Dental head nurse",
   DENTAL_RECEPTIONIST: "Dental receptionist",
 };
 
@@ -40,11 +41,15 @@ export default function TeamInvitations({
   refreshKey,
   title,
   emptyText,
+  onChanged,
+  selectToView = false,
 }: {
   kind: "MANAGER_CODE" | "EMPLOYEE_CODE";
   refreshKey: number;
   title: string;
   emptyText: string;
+  onChanged?: () => void;
+  selectToView?: boolean;
 }) {
   const [invitations, setInvitations] = useState<TeamInvitation[]>([]);
   const [message, setMessage] = useState("");
@@ -55,6 +60,8 @@ export default function TeamInvitations({
   const [saving, setSaving] = useState(false);
   const [reload, setReload] = useState(0);
   const [expandedHistory, setExpandedHistory] = useState<Record<string, boolean>>({});
+  const [selectedInvitationId, setSelectedInvitationId] = useState("");
+  const [viewedInvitationId, setViewedInvitationId] = useState("");
 
   const authorizedFetch = useCallback(async (path: string, init: RequestInit = {}) => {
     await initializeKeycloak();
@@ -112,7 +119,12 @@ export default function TeamInvitations({
       if (!response.ok) throw new Error(result.message ?? "The invitation could not be updated.");
       setMessage(`${success} New code: ${result.code}${result.emailed ? " (emailed)." : "."}`);
       setEditing(null);
+      if (selectToView) {
+        setSelectedInvitationId("");
+        setViewedInvitationId("");
+      }
       setReload((value) => value + 1);
+      onChanged?.();
     } catch (error) {
       setMessage(error instanceof Error ? error.message : "The invitation could not be updated.");
     } finally {
@@ -152,6 +164,7 @@ export default function TeamInvitations({
       }
       setMessage("Invitation revoked.");
       setReload((value) => value + 1);
+      onChanged?.();
     } catch (error) {
       setMessage(error instanceof Error ? error.message : "The invitation could not be revoked.");
     }
@@ -188,6 +201,12 @@ export default function TeamInvitations({
     });
     return groups;
   }, [invitations]);
+  const visibleGroups = selectToView
+    ? groupedInvitations.filter((group) => group.current.id === viewedInvitationId
+      || group.history.some((invitation) => invitation.id === viewedInvitationId))
+    : groupedInvitations;
+  const selectedInvitationGroup = groupedInvitations.find((group) => group.current.id === selectedInvitationId
+    || group.history.some((invitation) => invitation.id === selectedInvitationId));
 
   return (
     <section className="space-y-4">
@@ -203,6 +222,39 @@ export default function TeamInvitations({
 
       {message && (
         <p className="rounded-lg bg-violet-50 p-3 text-sm text-violet-900" role="status">{message}</p>
+      )}
+
+      {selectToView && groupedInvitations.length > 0 && (
+        <div className="flex flex-wrap items-end gap-3">
+          <label className="min-w-64 flex-1 text-sm font-medium text-slate-700">
+            Invitation sent
+            <select
+              className="mt-2 block min-h-11 w-full rounded-lg border border-slate-300 bg-white px-3"
+              onChange={(event) => {
+                setSelectedInvitationId(event.target.value);
+                setViewedInvitationId("");
+                setEditing(null);
+                setMessage("");
+              }}
+              value={selectedInvitationGroup?.current.id ?? ""}
+            >
+              <option value="">Select an invitation</option>
+              {groupedInvitations.map((group) => (
+                <option key={group.current.id} value={group.current.id}>
+                  {group.current.email ?? "No email"} · {group.current.practiceName ?? "Unknown practice"} · {group.current.status.toLowerCase()}
+                </option>
+              ))}
+            </select>
+          </label>
+          <button
+            className="min-h-11 rounded-lg bg-violet-700 px-4 py-2 text-sm font-semibold text-white hover:bg-violet-800 disabled:cursor-not-allowed disabled:opacity-60"
+            disabled={!selectedInvitationGroup}
+            onClick={() => { setViewedInvitationId(selectedInvitationGroup?.current.id ?? ""); setEditing(null); setMessage(""); }}
+            type="button"
+          >
+            View
+          </button>
+        </div>
       )}
 
       {editing && (
@@ -231,7 +283,8 @@ export default function TeamInvitations({
               >
                 <option value="DENTIST">Dentist</option>
                 <option value="DENTAL_NURSE">Dental nurse</option>
-                <option value="HEAD_NURSE">Head nurse</option>
+                <option value="TRAINEE_DENTAL_NURSE">Trainee dental nurse</option>
+                <option value="HEAD_NURSE">Dental head nurse</option>
                 <option value="DENTAL_RECEPTIONIST">Dental receptionist</option>
               </select>
             </label>
@@ -269,7 +322,7 @@ export default function TeamInvitations({
 
       {invitations.length === 0 ? (
         <p className="rounded-xl border border-slate-200 bg-white p-5 text-sm text-slate-600">{emptyText}</p>
-      ) : (
+      ) : visibleGroups.length > 0 && (
         <div className="overflow-x-auto rounded-xl border border-slate-200 bg-white">
           <table className="w-full min-w-[900px] text-left text-sm">
             <thead className="bg-slate-50 text-xs uppercase tracking-wide text-slate-500">
@@ -284,7 +337,7 @@ export default function TeamInvitations({
               </tr>
             </thead>
             <tbody className="divide-y divide-slate-100">
-              {groupedInvitations.map((group) => (
+              {visibleGroups.map((group) => (
                 <Fragment key={group.current.id}>
                   <tr>
                     <td className="px-4 py-4">

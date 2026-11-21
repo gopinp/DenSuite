@@ -9,7 +9,9 @@ import {
   type PracticeSummary,
 } from "./PracticeContext";
 import SignOutButton from "./SignOutButton";
-import { getKeycloak, initializeKeycloak } from "../lib/keycloak";
+import { getKeycloak, hasAnyRealmRole, initializeKeycloak } from "../lib/keycloak";
+import { readPracticeResponse } from "../lib/practice-response";
+import DenStaffNavigation from "./DenStaffNavigation";
 
 const workspaceLinks = [
   { href: "/workspace", label: "Overview", icon: "grid" },
@@ -19,21 +21,18 @@ const workspaceLinks = [
 const productLinks = [
   { href: "/hr/employees", label: "Den Staff", icon: "staff", tone: "violet" },
   { href: "/stock", label: "Den Stock", icon: "stock", tone: "teal" },
-  { href: "/hr/rota", label: "Den Roaster", icon: "rota", tone: "amber" },
+  { href: "/hr/rota", label: "Den Rota", icon: "rota", tone: "amber" },
   { href: "/clinical", label: "Den OS", icon: "clinical", tone: "blue" },
-];
-
-const teamLinks = [
-  { href: "/hr/leave", label: "Leave", icon: "leave" },
-  { href: "/hr/payroll", label: "Payroll", icon: "payroll" },
 ];
 
 const pageTitles: Record<string, string> = {
   "/workspace": "Overview",
   "/hr/practices": "Practices",
-  "/hr/employees": "Team members",
+  "/hr/employees": "Den Staff",
+  "/hr/employees/manage": "Employee management",
   "/hr/leave": "Leave",
-  "/hr/rota": "Den Roaster",
+  "/hr/overtime": "Overtime",
+  "/hr/rota": "Den Rota",
   "/hr/payroll": "Payroll",
   "/stock": "Den Stock",
   "/clinical": "Den OS",
@@ -43,11 +42,21 @@ const pageTitles: Record<string, string> = {
 
 const practiceContextRoutes = new Set([
   "/hr/employees",
+  "/hr/employees/manage",
   "/hr/leave",
+  "/hr/overtime",
   "/hr/rota",
   "/hr/payroll",
   "/stock",
   "/clinical",
+]);
+
+const denStaffRoutes = new Set([
+  "/hr/employees",
+  "/hr/employees/manage",
+  "/hr/leave",
+  "/hr/overtime",
+  "/hr/payroll",
 ]);
 
 const apiBase = process.env.NEXT_PUBLIC_DENTSTAFF_API_URL ?? "http://localhost:8085";
@@ -100,7 +109,8 @@ function SideLink({
   tone?: string;
   pathname: string;
 }) {
-  const active = pathname === href || (href !== "/workspace" && pathname.startsWith(`${href}/`));
+  const active = pathname === href || (href === "/hr/employees" && denStaffRoutes.has(pathname))
+    || (href !== "/workspace" && pathname.startsWith(`${href}/`));
   return (
     <Link
       aria-current={active ? "page" : undefined}
@@ -134,16 +144,14 @@ export default function SuiteShell({ children }: { children: React.ReactNode }) 
     initializeKeycloak()
       .then(async () => {
         const keycloak = getKeycloak();
-        const admin = keycloak.hasRealmRole("DENTSUITE_ADMIN");
-        const allowed = keycloak.hasRealmRole("EMPLOYER")
-          || keycloak.hasRealmRole("PRACTICE_MANAGER");
+        const admin = hasAnyRealmRole("DENTSUITE_ADMIN");
+        const owner = hasAnyRealmRole("EMPLOYER");
+        const allowed = owner || hasAnyRealmRole("PRACTICE_MANAGER");
         if (!active) return;
         setIsAdmin(admin);
         setRolesResolved(true);
         setCanSelectPractice(allowed);
-        setIsManagerOnly(
-          keycloak.hasRealmRole("PRACTICE_MANAGER") && !keycloak.hasRealmRole("EMPLOYER"),
-        );
+        setIsManagerOnly(hasAnyRealmRole("PRACTICE_MANAGER") && !owner);
         if (!allowed) {
           setPracticesLoading(false);
           return;
@@ -153,13 +161,11 @@ export default function SuiteShell({ children }: { children: React.ReactNode }) 
         const response = await fetch(`${apiBase}/api/v1/accounts/practices`, {
           headers: { Authorization: `Bearer ${keycloak.token}` },
         });
-        const result = await response.json();
-        if (!response.ok) {
-          throw new Error(result.message ?? "Practices could not be loaded.");
-        }
-        const loaded = (result as { practices: PracticeSummary[] }).practices;
+        const result = await readPracticeResponse<{ practices: PracticeSummary[] }>(response);
+        const loaded = result.practices;
         if (!active) return;
         setPractices(loaded);
+        setPracticesError("");
         const storedPracticeId = window.localStorage.getItem("dentsuite:selected-practice") ?? "";
         const validStoredId = loaded.some((practice) => practice.id === storedPracticeId)
           ? storedPracticeId
@@ -236,7 +242,7 @@ export default function SuiteShell({ children }: { children: React.ReactNode }) 
     ? workspaceLinks
     : workspaceLinks.filter((item) => item.href !== "/hr/practices");
   const visibleProductLinks = productLinks;
-  const visibleLinks = [...visibleWorkspaceLinks, ...visibleProductLinks, ...teamLinks];
+  const visibleLinks = [...visibleWorkspaceLinks, ...visibleProductLinks];
   const selectedPractice = practices.find((practice) => practice.id === selectedPracticeId) ?? null;
 
   function PracticePicker({ id, className }: { id: string; className?: string }) {
@@ -334,13 +340,6 @@ export default function SuiteShell({ children }: { children: React.ReactNode }) 
           ))}
         </nav>
 
-        <p className="nav-caption products-caption">TEAM TOOLS</p>
-        <nav className="side-nav" aria-label="Team tools">
-          {teamLinks.map((item) => (
-            <SideLink key={item.href} {...item} pathname={pathname} />
-          ))}
-        </nav>
-
         {isAdmin && (
           <>
             <p className="nav-caption products-caption">ADMINISTRATION</p>
@@ -387,7 +386,10 @@ export default function SuiteShell({ children }: { children: React.ReactNode }) 
             <SideLink href="/admin" label="Practice onboarding" icon="practice" pathname={pathname} />
           )}
         </nav>
-        <div className={pathname === "/workspace" ? "" : "suite-content"}>{practiceContextContent}</div>
+        <div className={pathname === "/workspace" ? "" : "suite-content"}>
+          {denStaffRoutes.has(pathname) && <DenStaffNavigation pathname={pathname} canManage={canSelectPractice} />}
+          {practiceContextContent}
+        </div>
       </section>
     </div>
     </PracticeContextProvider>

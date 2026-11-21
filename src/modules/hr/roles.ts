@@ -3,7 +3,7 @@ export const STAFF_ROLES = [
   "DENTAL_NURSE",
   "PRACTICE_MANAGER",
   "RECEPTIONIST",
-  "PRACTICE_OWNER",
+  "EMPLOYER",
   "ADMIN",
 ] as const;
 
