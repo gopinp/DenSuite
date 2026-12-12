@@ -143,5 +143,64 @@ services:
       postgres:
         condition: service_healthy
 
+  # init.sql only runs on an empty volume; this adds databases introduced later to existing volumes.
+  postgres-databases:
+    image: postgres:17-alpine
+    environment:
+      PGPASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}
+    command:
+      - sh
+      - -c
+      - >-
+        echo "SELECT 'CREATE DATABASE dentsuite_scribe' WHERE NOT EXISTS
+        (SELECT FROM pg_database WHERE datname = 'dentsuite_scribe')\gexec"
+        | psql -h postgres -U dentsuite -d postgres -v ON_ERROR_STOP=1
+    depends_on:
+      postgres:
+        condition: service_healthy
+    restart: "no"
+
+  denscribe:
+    build:
+      context: .
+      dockerfile: services/denscribe/Dockerfile
+      args:
+        SERVICE_DIR: services/denscribe
+    environment:
+      DB_HOST: postgres
+      DB_NAME: dentsuite_scribe
+      DB_USER: dentsuite
+      DB_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}
+      KEYCLOAK_INTERNAL_URL: http://keycloak:8080
+      KEYCLOAK_ISSUER_URL: ${KEYCLOAK_ISSUER_URL:-http://localhost:8180}
+      KEYCLOAK_REALM: dentsuite
+      DENTSTAFF_API_URL: http://dentstaff:8080
+      DENSCRIBE_AUDIO_DIR: /var/lib/denscribe/audio
+      DENSCRIBE_AUDIO_KEY: ${DENSCRIBE_AUDIO_KEY:-}
+      DENSCRIBE_TRANSCRIPTION_PROVIDER: ${DENSCRIBE_TRANSCRIPTION_PROVIDER:-fake}
+      DEEPGRAM_API_URL: ${DEEPGRAM_API_URL:-https://api.deepgram.com}
+      DEEPGRAM_API_KEY: ${DEEPGRAM_API_KEY:-}
+      DEEPGRAM_MODEL: ${DEEPGRAM_MODEL:-nova-3}
+      DENSCRIBE_NOTES_PROVIDER: ${DENSCRIBE_NOTES_PROVIDER:-fake}
+      OPENAI_API_URL: ${OPENAI_API_URL:-https://api.openai.com}
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+      OPENAI_MODEL: ${OPENAI_MODEL:-}
+      GEMINI_API_URL: ${GEMINI_API_URL:-https://generativelanguage.googleapis.com}
+      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+      GEMINI_MODEL: ${GEMINI_MODEL:-}
+      QUARKUS_HTTP_PORT: 8080
+    ports:
+      - "${DENSCRIBE_HOST_PORT:-8086}:8080"
+    volumes:
+      - denscribe-audio:/var/lib/denscribe/audio
+    depends_on:
+      postgres-databases:
+        condition: service_completed_successfully
+      keycloak:
+        condition: service_healthy
+      dentstaff:
+        condition: service_started
+
 volumes:
   postgres-data:
+  denscribe-audio:

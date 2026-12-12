@@ -1,8 +1,9 @@
 # Den Suite
 
-Den Suite is a connected workspace for dental practices. The portal brings four products together:
+Den Suite is a connected workspace for dental practices. The portal brings these products together:
 
 - **Den Staff** — employee profiles and holiday requests.
+- **Den Scribe** — draft clinical notes from appointment recordings for the dentist to review and approve. See [DEN_SCRIBE_ARCHITECTURE.md](DEN_SCRIBE_ARCHITECTURE.md).
 - **Den Stock** — practice consumables and stock management.
 - **Den Rota** — weekly nurse and reception rotas.
 - **Den OS** — the main dental practice and clinical software.
@@ -17,6 +18,7 @@ services/
   dentstock/            Quarkus stock service
   dentrota/             Quarkus rota service
   dentos/               Quarkus dental practice service
+  denscribe/            Quarkus clinical note service (Den Scribe)
 infra/postgres/         Local database initialisation
 compose.yaml            Local PostgreSQL and service stack
 ```
@@ -106,7 +108,8 @@ docker compose up --build
 ```
 
 Den Staff is exposed on port 8085 by default (to avoid Expo Metro's usual 8081 port); Den Stock,
-Den Roaster, and Den OS use ports 8082–8084.
+Den Roaster, and Den OS use ports 8082–8084, and Den Scribe uses 8086. Den Scribe runs offline with
+sample data until you set its providers and `DENSCRIBE_AUDIO_KEY` (see `.env.example`).
 Keycloak is available at [http://localhost:8180](http://localhost:8180); the browser uses its
 hosted sign-in page and redirects authenticated users to `/workspace`. The Den Staff registration
 API creates the identity in Keycloak and stores its practice-scoped profile in PostgreSQL.

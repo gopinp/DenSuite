@@ -20,6 +20,7 @@ const workspaceLinks = [
 
 const productLinks = [
   { href: "/hr/employees", label: "Den Staff", icon: "staff", tone: "violet" },
+  { href: "/scribe", label: "Den Scribe", icon: "scribe", tone: "rose" },
   { href: "/stock", label: "Den Stock", icon: "stock", tone: "teal" },
   { href: "/hr/rota", label: "Den Rota", icon: "rota", tone: "amber" },
   { href: "/clinical", label: "Den OS", icon: "clinical", tone: "blue" },
@@ -34,6 +35,7 @@ const pageTitles: Record<string, string> = {
   "/hr/overtime": "Overtime",
   "/hr/rota": "Den Rota",
   "/hr/payroll": "Payroll",
+  "/scribe": "Den Scribe",
   "/stock": "Den Stock",
   "/clinical": "Den OS",
   "/admin": "Practice onboarding",
@@ -47,6 +49,7 @@ const practiceContextRoutes = new Set([
   "/hr/overtime",
   "/hr/rota",
   "/hr/payroll",
+  "/scribe",
   "/stock",
   "/clinical",
 ]);
@@ -91,6 +94,8 @@ function NavigationIcon({ name }: { name: string }) {
       return <svg {...props} aria-hidden="true"><title>{name}</title><rect x="3.5" y="5" width="17" height="15.5" rx="2" /><path d="M7.5 3v4M16.5 3v4M3.5 9.5h17M8 14h3m2 0h3" /></svg>;
     case "payroll":
       return <svg {...props} aria-hidden="true"><title>{name}</title><rect x="4" y="3" width="16" height="18" rx="2" /><path d="M8 8h8M8 12h2m4 0h2M8 16h2m4 0h2" /></svg>;
+    case "scribe":
+      return <svg {...props} aria-hidden="true"><title>{name}</title><rect x="9" y="3" width="6" height="11" rx="3" /><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M8.5 21h7" /></svg>;
     default:
       return null;
   }
