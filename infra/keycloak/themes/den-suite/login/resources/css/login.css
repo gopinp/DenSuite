@@ -1,10 +1,10 @@
 :root {
-  --den-purple: #6554cb;
-  --den-purple-hover: #5544bd;
+  --den-purple: #2f7a56;
+  --den-purple-hover: #245e43;
   --den-ink: #20243a;
   --den-muted: #82869a;
   --den-line: #edecf2;
-  --den-canvas: #f8f8fb;
+  --den-canvas: #f7faf8;
 }
 
 html,
@@ -57,7 +57,7 @@ body,
 }
 
 .pf-v5-c-login__main-header #kc-page-title {
-  color: #282a40;
+  color: #245e43;
   font-size: 25px;
   font-weight: 700;
   letter-spacing: -0.7px;
@@ -67,7 +67,7 @@ body,
   min-height: 36px;
   padding-left: 44px;
   background: url("../img/brand.svg") left center / 34px 34px no-repeat;
-  color: #292842;
+  color: #245e43;
   font-size: 25px;
   font-weight: 750;
   letter-spacing: -1px;
@@ -96,8 +96,8 @@ body,
 }
 
 .pf-v5-c-form-control:focus {
-  border-color: #887bd5;
-  box-shadow: 0 0 0 3px rgb(101 84 203 / 12%);
+  border-color: #70a68a;
+  box-shadow: 0 0 0 3px rgb(47 122 86 / 12%);
 }
 
 .pf-v5-c-button.pf-m-primary,

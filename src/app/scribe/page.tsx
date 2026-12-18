@@ -470,7 +470,7 @@ export default function ScribePage() {
       <main className="mx-auto max-w-3xl">
         <section className="rounded-2xl border border-slate-200 bg-white p-6">
           <p className="text-xs font-semibold uppercase tracking-wide text-rose-700">Den Scribe</p>
-          <h1 className="mt-2 text-2xl font-semibold text-slate-900">Available to dentists</h1>
+          <h1 className="mt-2 text-2xl font-semibold text-emerald-950">Available to dentists</h1>
           <p className="mt-2 text-sm text-slate-600">{message || "Den Scribe is available to dentists working at this practice."}</p>
           <p className="mt-2 text-sm text-slate-600">If you are a dentist here, ask your practice manager to check your job role in Den Staff.</p>
         </section>
@@ -494,7 +494,7 @@ export default function ScribePage() {
     <main className="mx-auto max-w-7xl space-y-6">
       <header>
         <p className="text-xs font-semibold uppercase tracking-wide text-rose-700">Den Scribe</p>
-        <h1 className="mt-2 text-3xl font-semibold text-slate-900">Clinical notes from the appointment</h1>
+        <h1 className="mt-2 text-3xl font-semibold text-emerald-950">Clinical notes from the appointment</h1>
         <p className="mt-2 text-sm text-slate-600">
           Record the appointment, review the draft against the transcript, edit it, then approve. Nothing is final until you approve it.
         </p>
@@ -656,7 +656,7 @@ export default function ScribePage() {
             <dialog
               ref={fullNoteRef}
               aria-labelledby="full-note-title"
-              className="m-auto w-[min(48rem,calc(100vw-2rem))] max-h-[calc(100vh-2rem)] overflow-y-auto rounded-2xl border border-slate-200 bg-white p-0 text-slate-900 shadow-xl backdrop:bg-slate-900/40"
+              className="m-auto w-[min(48rem,calc(100vw-2rem))] max-h-[calc(100vh-2rem)] overflow-y-auto rounded-2xl border border-slate-200 bg-white p-0 text-emerald-950 shadow-xl backdrop:bg-slate-900/40"
             >
               <div className="sticky top-0 flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 bg-white px-6 py-4">
                 <div>
@@ -695,7 +695,7 @@ export default function ScribePage() {
 
             {NOTE_SECTIONS.map((section) => (
               <div key={section.key} className="rounded-2xl border border-slate-200 bg-white p-5">
-                <h3 className="text-base font-semibold text-slate-900">{section.label}</h3>
+                <h3 className="text-base font-semibold text-emerald-950">{section.label}</h3>
                 {section.fields.map((field) => {
                   const entries = (note[section.key] as Record<string, NoteEntry[]>)[field.key] ?? [];
                   if (approved && entries.length === 0) return null;
@@ -772,7 +772,7 @@ export default function ScribePage() {
                   disabled={capturing}
                 >
                   <span>
-                    <span className="block text-sm font-semibold text-slate-900">
+                    <span className="block text-sm font-semibold text-emerald-950">
                       {when(item.createdAt)}
                       {!item.language.startsWith("en") && <span className="font-normal text-slate-600"> · {languageLabel(item.language)}</span>}
                     </span>
@@ -803,7 +803,7 @@ function FullNote({ note }: { note: ScribeNote }) {
       {outline.length === 0 && <p className="text-sm text-slate-600">No clinical content was recorded in this note.</p>}
       {outline.map((section) => (
         <section key={section.title}>
-          <h3 className="border-b border-slate-200 pb-1 text-base font-semibold text-slate-900">{section.title}</h3>
+          <h3 className="border-b border-slate-200 pb-1 text-base font-semibold text-emerald-950">{section.title}</h3>
           {section.fields.map((field) => (
             <div key={field.label} className="mt-3">
               <h4 className="text-sm font-semibold text-slate-700">{field.label}</h4>

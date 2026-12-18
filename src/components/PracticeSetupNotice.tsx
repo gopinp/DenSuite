@@ -50,15 +50,15 @@ export default function PracticeSetupNotice() {
   }
 
   return (
-    <section className="mb-6 flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-violet-200 bg-violet-50 p-5">
+    <section className="mb-6 flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-emerald-200 bg-emerald-50 p-5">
       <div>
-        <h2 className="font-semibold text-violet-950">Set up your practice locations</h2>
-        <p className="mt-1 max-w-2xl text-sm leading-6 text-violet-900">
+        <h2 className="font-semibold text-emerald-950">Set up your practice locations</h2>
+        <p className="mt-1 max-w-2xl text-sm leading-6 text-emerald-900">
           Add the practice name and address covered by your Den Suite license, then invite a manager.
           You can complete this after creating your owner account.
         </p>
       </div>
-      <Link className="inline-flex min-h-10 items-center rounded-lg bg-violet-700 px-4 text-sm font-semibold text-white hover:bg-violet-800"
+      <Link className="inline-flex min-h-10 items-center rounded-lg bg-emerald-700 px-4 text-sm font-semibold text-white hover:bg-emerald-800"
         href="/hr/practices">
         Register practice
       </Link>

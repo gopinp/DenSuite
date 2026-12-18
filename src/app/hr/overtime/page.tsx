@@ -93,12 +93,12 @@ export default function OvertimePage() {
   return (
     <main className="mx-auto max-w-5xl space-y-6">
       <header>
-        <p className="text-xs font-semibold uppercase tracking-wide text-violet-700">Den Staff</p>
-        <h1 className="mt-2 text-3xl font-semibold text-slate-900">Overtime</h1>
+        <p className="text-xs font-semibold uppercase tracking-wide text-emerald-700">Den Staff</p>
+        <h1 className="mt-2 text-3xl font-semibold text-emerald-950">Overtime</h1>
         <p className="mt-2 text-sm text-slate-600">Record hours already worked for pay or time in lieu. Entries require review.</p>
         <p className="mt-2 text-sm text-amber-800">Automatic approval after five working days is not yet available. An authorised reviewer must approve each entry.</p>
       </header>
-      {message && <p className="rounded-lg bg-violet-50 p-3 text-sm text-violet-900" role="status">{message}</p>}
+      {message && <p className="rounded-lg bg-emerald-50 p-3 text-sm text-emerald-900" role="status">{message}</p>}
       <form className="grid gap-4 rounded-2xl border border-slate-200 bg-white p-5 sm:grid-cols-2" onSubmit={submit}>
         <h2 className="text-lg font-semibold sm:col-span-2">Record overtime</h2>
         <p className="text-sm text-slate-600 sm:col-span-2">Your entry is recorded against your assigned practice, even if a different practice is selected.</p>
@@ -116,7 +116,7 @@ export default function OvertimePage() {
         <label className="text-sm font-medium">Notes (optional)
           <input className="mt-2 block min-h-11 w-full rounded-lg border border-slate-300 px-3" maxLength={1000} value={notes} onChange={(event) => setNotes(event.target.value)} />
         </label>
-        <div className="sm:col-span-2"><button className="min-h-11 rounded-lg bg-violet-700 px-4 py-2 text-sm font-semibold text-white hover:bg-violet-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-violet-700 disabled:cursor-not-allowed disabled:opacity-60" disabled={saving} type="submit">{saving ? "Saving…" : "Submit overtime"}</button></div>
+        <div className="sm:col-span-2"><button className="min-h-11 rounded-lg bg-emerald-700 px-4 py-2 text-sm font-semibold text-white hover:bg-emerald-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-700 disabled:cursor-not-allowed disabled:opacity-60" disabled={saving} type="submit">{saving ? "Saving…" : "Submit overtime"}</button></div>
       </form>
       <section className="rounded-2xl border border-slate-200 bg-white p-5">
         <h2 className="text-lg font-semibold">{manager ? "Practice overtime" : "Your overtime"}</h2>
@@ -130,8 +130,8 @@ export default function OvertimePage() {
                 {entry.notes && <p className="mt-1 text-sm text-slate-600">{entry.notes}</p>}
                 {manager && entry.status === "PENDING" && entry.canReview && (
                   <div className="mt-3 flex gap-2">
-                    <button className="min-h-11 rounded-lg bg-violet-700 px-4 py-2 text-sm font-semibold text-white hover:bg-violet-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-violet-700 disabled:cursor-not-allowed disabled:opacity-60" disabled={saving} type="button" onClick={() => decide(entry.id, "APPROVED")}>Approve</button>
-                    <button className="min-h-11 rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm font-semibold text-slate-700 hover:bg-slate-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-violet-700 disabled:cursor-not-allowed disabled:opacity-60" disabled={saving} type="button" onClick={() => decide(entry.id, "REJECTED")}>Reject</button>
+                    <button className="min-h-11 rounded-lg bg-emerald-700 px-4 py-2 text-sm font-semibold text-white hover:bg-emerald-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-700 disabled:cursor-not-allowed disabled:opacity-60" disabled={saving} type="button" onClick={() => decide(entry.id, "APPROVED")}>Approve</button>
+                    <button className="min-h-11 rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm font-semibold text-slate-700 hover:bg-slate-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-700 disabled:cursor-not-allowed disabled:opacity-60" disabled={saving} type="button" onClick={() => decide(entry.id, "REJECTED")}>Reject</button>
                   </div>
                 )}
               </article>

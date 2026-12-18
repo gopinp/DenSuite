@@ -19,7 +19,7 @@ const workspaceLinks = [
 ];
 
 const productLinks = [
-  { href: "/hr/employees", label: "Den Staff", icon: "staff", tone: "violet" },
+  { href: "/hr/employees", label: "Den Staff", icon: "staff", tone: "emerald" },
   { href: "/scribe", label: "Den Scribe", icon: "scribe", tone: "rose" },
   { href: "/stock", label: "Den Stock", icon: "stock", tone: "teal" },
   { href: "/hr/rota", label: "Den Rota", icon: "rota", tone: "amber" },

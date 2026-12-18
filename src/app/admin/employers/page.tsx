@@ -244,10 +244,10 @@ export default function EmployerInvitationsPage() {
   return (
     <main className="space-y-8">
       <header>
-        <p className="text-xs font-semibold uppercase tracking-[0.15em] text-violet-700">
+        <p className="text-xs font-semibold uppercase tracking-[0.15em] text-emerald-700">
           DENTSUITE ADMIN
         </p>
-        <h1 className="mt-2 text-2xl font-semibold text-slate-900">Employer onboarding</h1>
+        <h1 className="mt-2 text-2xl font-semibold text-emerald-950">Employer onboarding</h1>
         <p className="mt-2 max-w-2xl text-sm leading-6 text-slate-600">
           Create a one-time invitation for an employer. Den Suite emails the registration code to
           the employer and ties it to the practice details and email address below.
@@ -264,7 +264,7 @@ export default function EmployerInvitationsPage() {
       ) : (
         <>
           <section className="max-w-2xl rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
-            <h2 className="text-base font-semibold text-slate-900">
+            <h2 className="text-base font-semibold text-emerald-950">
               {editingInvitationId ? "Edit employer invitation" : "Invite an employer"}
             </h2>
             <form
@@ -291,14 +291,14 @@ export default function EmployerInvitationsPage() {
                     <label
                       className={`cursor-pointer rounded-xl border p-4 text-sm ${
                         practiceSetup === setup
-                          ? "border-violet-500 bg-violet-50 text-violet-950"
+                          ? "border-emerald-500 bg-emerald-50 text-emerald-950"
                           : "border-slate-200 text-slate-700"
                       }`}
                       key={setup}
                     >
                       <input
                         checked={practiceSetup === setup}
-                        className="mr-2 accent-violet-700"
+                        className="mr-2 accent-emerald-700"
                         name="practice-setup"
                         onChange={() => setPracticeSetup(setup)}
                         type="radio"
@@ -344,7 +344,7 @@ export default function EmployerInvitationsPage() {
               </label>
 
               <button
-                className="min-h-11 rounded-lg bg-violet-700 px-4 text-sm font-semibold text-white transition hover:bg-violet-800 disabled:cursor-wait disabled:opacity-60"
+                className="min-h-11 rounded-lg bg-emerald-700 px-4 text-sm font-semibold text-white transition hover:bg-emerald-800 disabled:cursor-wait disabled:opacity-60"
                 disabled={submitting}
                 type="submit"
               >
@@ -358,7 +358,7 @@ export default function EmployerInvitationsPage() {
                     Saving revokes the old code and issues a new one. The previous code cannot be recovered.
                   </p>
                   <button
-                    className="text-sm font-semibold text-slate-600 hover:text-slate-900"
+                    className="text-sm font-semibold text-slate-600 hover:text-emerald-950"
                     onClick={cancelEditingInvitation}
                     type="button"
                   >
@@ -369,14 +369,14 @@ export default function EmployerInvitationsPage() {
             </form>
             {message && (
               <p
-                className="mt-4 rounded-lg bg-violet-50 p-3 text-sm text-violet-950"
+                className="mt-4 rounded-lg bg-emerald-50 p-3 text-sm text-emerald-950"
                 role="status"
               >
                 {message}
               </p>
             )}
             {createdInvitation && (
-              <div className="mt-3 rounded-lg border border-violet-200 bg-violet-50 p-3 text-sm text-violet-950">
+              <div className="mt-3 rounded-lg border border-emerald-200 bg-emerald-50 p-3 text-sm text-emerald-950">
                 <p className="font-semibold">
                   One-time code: <code className="select-all">{createdInvitation.code}</code>
                 </p>
@@ -390,7 +390,7 @@ export default function EmployerInvitationsPage() {
 
           <section className="space-y-4">
             <div>
-              <h2 className="text-lg font-semibold text-slate-900">Invitation history</h2>
+              <h2 className="text-lg font-semibold text-emerald-950">Invitation history</h2>
               <p className="mt-1 text-sm text-slate-600">
                 New codes are shown once after issuance. Earlier codes cannot be recovered because only their hashes are stored.
               </p>
@@ -417,7 +417,7 @@ export default function EmployerInvitationsPage() {
                     {invitations.map((invitation) => (
                       <tr key={invitation.id}>
                         <td className="px-4 py-4">
-                          <strong className="block text-slate-900">{invitation.organizationName}</strong>
+                          <strong className="block text-emerald-950">{invitation.organizationName}</strong>
                           <span className="text-slate-500">{invitation.email}</span>
                           <span className="mt-1 block text-xs text-slate-400">
                             {invitation.practiceSetup === "SINGLE" ? "Single practice" : "Multiple practices"}
@@ -442,7 +442,7 @@ export default function EmployerInvitationsPage() {
                         </td>
                         <td className="px-4 py-4 font-mono text-xs text-slate-600">
                           {visibleCodes[invitation.id] ?? invitation.code ? (
-                            <code className="select-all font-semibold text-violet-800">
+                            <code className="select-all font-semibold text-emerald-800">
                               {visibleCodes[invitation.id] ?? invitation.code}
                             </code>
                           ) : (

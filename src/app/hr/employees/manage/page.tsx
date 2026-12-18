@@ -287,21 +287,21 @@ function ManageEmployees() {
   return (
     <section id="employee-management" className="space-y-7">
       <div>
-        <p className="text-xs font-semibold uppercase tracking-[0.15em] text-violet-700">
+        <p className="text-xs font-semibold uppercase tracking-[0.15em] text-emerald-700">
           DEN STAFF
         </p>
-        <h1 className="mt-2 text-2xl font-semibold text-slate-900">Employee management</h1>
+        <h1 className="mt-2 text-2xl font-semibold text-emerald-950">Employee management</h1>
         <p className="mt-2 max-w-xl text-sm leading-6 text-slate-600">
           Invite a dentist, dental nurse or dental receptionist with a private, single-use registration code.
         </p>
-        <Link className="mt-3 inline-block text-sm font-semibold text-violet-700 hover:text-violet-900"
+        <Link className="mt-3 inline-block text-sm font-semibold text-emerald-700 hover:text-emerald-900"
           href="/hr/practices">
           Manage practice locations and practice managers →
         </Link>
       </div>
 
       <div className="max-w-xl rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
-        <h2 className="text-base font-semibold text-slate-900">Create employee invite</h2>
+        <h2 className="text-base font-semibold text-emerald-950">Create employee invite</h2>
         <p className="mt-2 text-sm leading-6 text-slate-600">
           The invite is tied to the selected practice, expires in seven days, and can only be used
           once. Share it directly with the colleague you are inviting.
@@ -386,7 +386,7 @@ function ManageEmployees() {
               </span>
             </label>
             <button
-              className="min-h-11 rounded-lg bg-violet-700 px-4 py-2 text-sm font-semibold text-white hover:bg-violet-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-violet-700 disabled:cursor-not-allowed disabled:opacity-60"
+              className="min-h-11 rounded-lg bg-emerald-700 px-4 py-2 text-sm font-semibold text-white hover:bg-emerald-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-700 disabled:cursor-not-allowed disabled:opacity-60"
               disabled={submitting || !practiceId}
               type="submit"
             >
@@ -396,7 +396,7 @@ function ManageEmployees() {
         )}
 
         {message && practices.length > 0 && (
-          <p className="mt-4 rounded-lg bg-violet-50 p-3 text-sm text-violet-900" role="status">
+          <p className="mt-4 rounded-lg bg-emerald-50 p-3 text-sm text-emerald-900" role="status">
             {message}
           </p>
         )}
@@ -406,7 +406,7 @@ function ManageEmployees() {
             <p className="text-sm font-semibold text-emerald-950">
               Invite created for {invitation.practiceName} (employee number {invitation.employeeNumber})
             </p>
-            <code className="mt-3 block break-all rounded-lg bg-white px-3 py-3 font-mono text-sm text-slate-900">
+            <code className="mt-3 block break-all rounded-lg bg-white px-3 py-3 font-mono text-sm text-emerald-950">
               {invitation.code}
             </code>
             <div className="mt-3 flex flex-wrap items-center justify-between gap-3">
@@ -431,7 +431,7 @@ function ManageEmployees() {
       <div className="mt-8 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
         <div className="flex items-end justify-between gap-4">
           <div>
-            <h2 className="text-lg font-semibold text-slate-900">Registered employees</h2>
+            <h2 className="text-lg font-semibold text-emerald-950">Registered employees</h2>
             <p className="mt-1 text-sm text-slate-600">
               Review the current colleague list and update their account details.
               Practice owners see colleagues across their practice group.
@@ -470,7 +470,7 @@ function ManageEmployees() {
                 </select>
               </label>
               <button
-                className="min-h-11 rounded-lg bg-violet-700 px-4 py-2 text-sm font-semibold text-white hover:bg-violet-800 disabled:cursor-not-allowed disabled:opacity-60"
+                className="min-h-11 rounded-lg bg-emerald-700 px-4 py-2 text-sm font-semibold text-white hover:bg-emerald-800 disabled:cursor-not-allowed disabled:opacity-60"
                 disabled={!employees.some((employee) => employee.id === selectedEmployeeId)}
                 onClick={() => { setViewedEmployeeId(selectedEmployeeId); setEditingEmployeeId(null); setEmployeeError(""); }}
                 type="button"
@@ -487,7 +487,7 @@ function ManageEmployees() {
                 >
                   <div className="flex flex-col gap-3 md:flex-row md:items-start md:justify-between">
                     <div>
-                      <p className="text-base font-semibold text-slate-900">
+                      <p className="text-base font-semibold text-emerald-950">
                         {employee.firstName || employee.lastName
                           ? `${employee.firstName ?? ""} ${employee.lastName ?? ""}`.trim()
                           : employee.email}
@@ -496,7 +496,7 @@ function ManageEmployees() {
                       {employee.practiceName && <p className="text-sm text-slate-600">{employee.practiceName}</p>}
                     </div>
                     {employee.canEditProfile ? <button
-                      className="rounded-lg border border-violet-200 bg-white px-3 py-2 text-sm font-semibold text-violet-700 hover:bg-violet-50"
+                      className="rounded-lg border border-emerald-200 bg-white px-3 py-2 text-sm font-semibold text-emerald-700 hover:bg-emerald-50"
                       onClick={() => startEditingEmployee(employee)}
                       type="button"
                     >
@@ -546,7 +546,7 @@ function ManageEmployees() {
                       )}
                     </dl>
                   ) : (
-                    <form className="mt-5 grid gap-4 rounded-xl border border-violet-200 bg-violet-50/40 p-4 md:grid-cols-2" onSubmit={saveEmployeeProfile}>
+                    <form className="mt-5 grid gap-4 rounded-xl border border-emerald-200 bg-emerald-50/40 p-4 md:grid-cols-2" onSubmit={saveEmployeeProfile}>
                       {employeeError && <p className="text-sm text-rose-700 md:col-span-2" role="alert">{employeeError}</p>}
                       <label className="text-sm font-medium text-slate-700">
                         First name
@@ -676,7 +676,7 @@ function ManageEmployees() {
 
                       <div className="md:col-span-2 flex flex-wrap items-center gap-3">
                         <button
-                          className="rounded-lg bg-violet-700 px-4 py-2.5 text-sm font-semibold text-white hover:bg-violet-800 disabled:cursor-not-allowed disabled:opacity-60"
+                          className="rounded-lg bg-emerald-700 px-4 py-2.5 text-sm font-semibold text-white hover:bg-emerald-800 disabled:cursor-not-allowed disabled:opacity-60"
                           disabled={submitting}
                           type="submit"
                         >
@@ -758,7 +758,7 @@ function HourlyRate({ employeeId }: { employeeId: string }) {
     <div className="mt-4 border-t border-slate-200 pt-4">
       {!open ? (
         <button
-          className="text-sm font-semibold text-violet-700 hover:text-violet-900"
+          className="text-sm font-semibold text-emerald-700 hover:text-emerald-900"
           onClick={() => { setOpen(true); void requestRate("GET"); }}
           type="button"
         >
@@ -766,7 +766,7 @@ function HourlyRate({ employeeId }: { employeeId: string }) {
         </button>
       ) : (
         <div className="space-y-3">
-          <p className="text-sm font-semibold text-slate-900">Confidential hourly rate (GBP per hour)</p>
+          <p className="text-sm font-semibold text-emerald-950">Confidential hourly rate (GBP per hour)</p>
           <p className="text-xs text-slate-600">Available to authorised practice owners and managers. Rates are not used to calculate pay yet.</p>
           {busy && <p className="text-sm text-slate-500" role="status">Loading or saving hourly rate…</p>}
           {status && <p className="text-sm text-slate-700" role="status">{status}</p>}
@@ -788,7 +788,7 @@ function HourlyRate({ employeeId }: { employeeId: string }) {
                   value={rate}
                 />
               </label>
-              <button className="rounded-lg bg-violet-700 px-4 py-2.5 text-sm font-semibold text-white disabled:opacity-60" disabled={busy} type="submit">Save rate</button>
+              <button className="rounded-lg bg-emerald-700 px-4 py-2.5 text-sm font-semibold text-white disabled:opacity-60" disabled={busy} type="submit">Save rate</button>
               {savedRate != null && (
                 <button className="rounded-lg border border-slate-300 bg-white px-4 py-2.5 text-sm font-semibold text-slate-700 disabled:opacity-60" disabled={busy} onClick={() => void requestRate("PUT", true)} type="button">Remove rate</button>
               )}

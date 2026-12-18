@@ -105,11 +105,11 @@ export default function PracticeWeeklySchedule({ practiceId, practiceName }: { p
     void requestSchedule("PUT");
   }
 
-  if (!open) return <button className="mt-4 text-sm font-semibold text-violet-700 hover:text-violet-900"
+  if (!open) return <button className="mt-4 text-sm font-semibold text-emerald-700 hover:text-emerald-900"
     onClick={() => { setOpen(true); void requestSchedule("GET"); }} type="button">Configure working days and hours</button>;
 
   return <div className="mt-4 border-t border-slate-200 pt-4">
-    <h4 className="text-sm font-semibold text-slate-900">Working schedule and rota times for {practiceName}</h4>
+    <h4 className="text-sm font-semibold text-emerald-950">Working schedule and rota times for {practiceName}</h4>
     <p className="mt-1 text-xs leading-5 text-slate-600">Select the days the practice is open. AM starts at opening and ends when lunch starts; PM starts when lunch ends and finishes at closing. Leave both lunch fields blank if AM/PM times are not yet configured. An end time earlier than opening means the next day. Existing leave hours are not recalculated.</p>
     {busy && <p className="mt-2 text-sm text-slate-500" role="status">Loading or saving schedule…</p>}
     {message && <p className="mt-2 text-sm text-slate-700" role="status">{message}</p>}
@@ -153,9 +153,9 @@ export default function PracticeWeeklySchedule({ practiceId, practiceName }: { p
           </div>}
         </div>;
       })}
-      <button className="rounded-lg bg-violet-700 px-4 py-2 text-sm font-semibold text-white disabled:opacity-60"
+      <button className="rounded-lg bg-emerald-700 px-4 py-2 text-sm font-semibold text-white disabled:opacity-60"
         disabled={busy} type="submit">Save working schedule and rota times</button>
-    </form> : !busy && <button className="mt-3 text-sm font-semibold text-violet-700" onClick={() => void requestSchedule("GET")} type="button">Retry loading schedule</button>}
+    </form> : !busy && <button className="mt-3 text-sm font-semibold text-emerald-700" onClick={() => void requestSchedule("GET")} type="button">Retry loading schedule</button>}
     <button className="mt-3 block text-sm font-semibold text-slate-600" disabled={busy}
       onClick={() => { setOpen(false); setLoaded(false); setMessage(""); }} type="button">Close</button>
   </div>;

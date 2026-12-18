@@ -16,7 +16,13 @@ export function getKeycloak() {
 
 export function initializeKeycloak() {
   if (!initialization) {
-    initialization = getKeycloak()
+    const instance = getKeycloak();
+
+    if (instance.didInitialize) {
+      return Promise.resolve(instance.authenticated ?? false);
+    }
+
+    initialization = instance
       .init({
         onLoad: "check-sso",
         pkceMethod: "S256",
@@ -25,6 +31,7 @@ export function initializeKeycloak() {
       })
       .catch((error: unknown) => {
         initialization = undefined;
+        keycloak = undefined;
         throw error;
       });
   }

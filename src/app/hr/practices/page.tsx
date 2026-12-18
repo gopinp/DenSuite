@@ -233,10 +233,10 @@ export default function PracticesPage() {
     <main className="space-y-8">
       <div className="mx-auto max-w-5xl space-y-8">
         <div>
-          <p className="text-xs font-semibold uppercase tracking-[0.15em] text-violet-700">
+          <p className="text-xs font-semibold uppercase tracking-[0.15em] text-emerald-700">
             PRACTICE SETUP
           </p>
-          <h1 className="mt-2 text-3xl font-semibold text-slate-900">
+          <h1 className="mt-2 text-3xl font-semibold text-emerald-950">
             {isOwner ? "Practices and managers" : "Your practice"}
           </h1>
           <p className="mt-2 max-w-2xl text-sm leading-6 text-slate-600">
@@ -247,7 +247,7 @@ export default function PracticesPage() {
         </div>
 
         {message && (
-          <p className="rounded-xl border border-violet-200 bg-violet-50 p-4 text-sm text-violet-950" role="status">
+          <p className="rounded-xl border border-emerald-200 bg-emerald-50 p-4 text-sm text-emerald-950" role="status">
             {message}
           </p>
         )}
@@ -258,7 +258,7 @@ export default function PracticesPage() {
           <div className="rounded-xl border border-amber-200 bg-amber-50 p-4 text-sm text-amber-950" role="alert">
             <p>{practiceLoadError}</p>
             <p className="mt-2">We could not confirm your practice locations. This does not mean they have been deleted.</p>
-            {accessAllowed && <button className="mt-3 font-semibold text-violet-700 underline" onClick={() => void retryPractices()} type="button">Retry loading practices</button>}
+            {accessAllowed && <button className="mt-3 font-semibold text-emerald-700 underline" onClick={() => void retryPractices()} type="button">Retry loading practices</button>}
           </div>
         ) : !accessAllowed ? (
           <p className="rounded-xl border border-amber-200 bg-amber-50 p-4 text-sm text-amber-950" role="alert">
@@ -267,7 +267,7 @@ export default function PracticesPage() {
         ) : (
           <>
             <section className="space-y-4">
-              <h2 className="text-xl font-semibold text-slate-900">Your practice locations</h2>
+              <h2 className="text-xl font-semibold text-emerald-950">Your practice locations</h2>
               <p className="text-sm text-slate-600">
                 Your Den Suite license allows {practiceSetup === "SINGLE" ? "one practice location" : "multiple practice locations"}.
               </p>
@@ -285,10 +285,10 @@ export default function PracticesPage() {
                   {practices.map((practice) => (
                     <article className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm" key={practice.id}>
                       <div className="flex items-start justify-between gap-3">
-                        <h3 className="font-semibold text-slate-900">{practice.name}</h3>
+                        <h3 className="font-semibold text-emerald-950">{practice.name}</h3>
                         {isOwner && (
                           <button
-                            className="text-sm font-semibold text-violet-700 hover:text-violet-900"
+                            className="text-sm font-semibold text-emerald-700 hover:text-emerald-900"
                             onClick={() => editPractice(practice)}
                             type="button"
                           >
@@ -309,7 +309,7 @@ export default function PracticesPage() {
 
             {isOwner && (canAddPractice || Boolean(editingPracticeId)) && (
               <section className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
-                <h2 className="text-xl font-semibold text-slate-900">
+                <h2 className="text-xl font-semibold text-emerald-950">
                   {editingPracticeId
                     ? "Edit practice details"
                     : practices.length === 0
@@ -358,7 +358,7 @@ export default function PracticesPage() {
                       maxLength={80} onChange={(event) => setCountry(event.target.value)} required value={country} />
                   </label>
                   <div className="rounded-xl border border-slate-200 bg-slate-50 p-4 md:col-span-2">
-                    <h3 className="text-sm font-semibold text-slate-900">Employee number format</h3>
+                    <h3 className="text-sm font-semibold text-emerald-950">Employee number format</h3>
                     <p className="mt-1 text-xs leading-5 text-slate-600">
                       New employees get the next number in this format. Anyone creating an employee can
                       replace it with an existing employee number.
@@ -406,7 +406,7 @@ export default function PracticesPage() {
                   </div>
                   <div className="flex items-end">
                     <div className="flex flex-wrap gap-3">
-                      <button className="min-h-11 rounded-lg bg-violet-700 px-4 text-sm font-semibold text-white hover:bg-violet-800 disabled:opacity-60"
+                      <button className="min-h-11 rounded-lg bg-emerald-700 px-4 text-sm font-semibold text-white hover:bg-emerald-800 disabled:opacity-60"
                         disabled={submitting} type="submit">
                         {submitting
                           ? editingPracticeId ? "Saving…" : "Adding practice…"
@@ -426,17 +426,17 @@ export default function PracticesPage() {
 
             {!isOwner && (
               <section className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
-                <h2 className="text-xl font-semibold text-slate-900">Add colleagues</h2>
+                <h2 className="text-xl font-semibold text-emerald-950">Add colleagues</h2>
                 <p className="mt-2 text-sm leading-6 text-slate-600">
                   Create a registration code for a dentist, dental nurse or dental receptionist on the{" "}
-                  <a className="font-semibold text-violet-700 underline" href="/hr/employees/manage">Employees page</a>.
+                  <a className="font-semibold text-emerald-700 underline" href="/hr/employees/manage">Employees page</a>.
                 </p>
               </section>
             )}
 
             {isOwner && (
             <section className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
-              <h2 className="text-xl font-semibold text-slate-900">Add a practice manager</h2>
+              <h2 className="text-xl font-semibold text-emerald-950">Add a practice manager</h2>
               <p className="mt-2 text-sm leading-6 text-slate-600">
                 Generate a private, one-use code tied to the manager&apos;s email. After registering
                 with that email, they will have practice manager access and can create employee codes.
@@ -445,7 +445,7 @@ export default function PracticesPage() {
                 <label className="mt-4 flex items-start gap-3 rounded-xl border border-slate-200 bg-slate-50 p-4 text-sm text-slate-700">
                   <input
                     checked={selfManaging}
-                    className="mt-1 accent-violet-700"
+                    className="mt-1 accent-emerald-700"
                     onChange={(event) => {
                       setSelfManaging(event.target.checked);
                       setInvitation(null);
@@ -490,7 +490,7 @@ export default function PracticesPage() {
                         placeholder={practices.find((practice) => practice.id === practiceId)?.nextEmployeeNumber ?? ""}
                         value={managerNumber} />
                     </label>
-                    <button className="min-h-11 rounded-lg bg-violet-700 px-4 text-sm font-semibold text-white hover:bg-violet-800 disabled:opacity-60"
+                    <button className="min-h-11 rounded-lg bg-emerald-700 px-4 text-sm font-semibold text-white hover:bg-emerald-800 disabled:opacity-60"
                       disabled={submitting || !practiceId} type="submit">
                       {submitting ? "Creating code…" : "Create manager code"}
                     </button>
@@ -504,7 +504,7 @@ export default function PracticesPage() {
                   <p className="text-sm font-semibold text-emerald-950">
                     Manager code for {invitation.practiceName} (employee number {invitation.employeeNumber})
                   </p>
-                  <code className="mt-3 block break-all rounded-lg bg-white px-3 py-3 font-mono text-sm text-slate-900">
+                  <code className="mt-3 block break-all rounded-lg bg-white px-3 py-3 font-mono text-sm text-emerald-950">
                     {invitation.code}
                   </code>
                   <div className="mt-3 flex flex-wrap items-center justify-between gap-3">

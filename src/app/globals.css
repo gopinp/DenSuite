@@ -11,8 +11,8 @@
   --ink: #20243a;
   --muted: #82869a;
   --line: #ececf2;
-  --purple: #6452cc;
-  --canvas: #f8f8fb;
+  --purple: #2f7a56;
+  --canvas: #f7faf8;
 }
 
 * {
@@ -79,8 +79,8 @@ body {
   align-items: center;
   justify-content: center;
   border-radius: 11px;
-  background: #6756d4;
-  color: #fff;
+  background: #2f7a56;
+  color: #2f7a56;
 }
 
 .brand-mark svg {
@@ -91,7 +91,9 @@ body {
 .brand-mark-small {
   width: 25px;
   height: 25px;
-  border-radius: 8px;
+  border-radius: 0;
+  background: transparent;
+  color: #2f7a56;
 }
 
 .brand-mark-small svg {
@@ -136,7 +138,7 @@ body {
 .context-breadcrumb {
   overflow: hidden;
   max-width: 240px;
-  color: #6452cc;
+  color: #2f7a56;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
@@ -192,8 +194,8 @@ body {
   align-items: center;
   justify-content: center;
   border-radius: 9px;
-  background: #eeeaff;
-  color: #6452cc;
+  background: #edf5f1;
+  color: #2f7a56;
   font-size: 13px;
   font-weight: 700;
 }
@@ -261,13 +263,13 @@ body {
 }
 
 .side-link:hover {
-  background: #f7f6fc;
-  color: #5544bd;
+  background: #f1f6f3;
+  color: #245e43;
 }
 
 .side-link.active {
-  background: #f1efff;
-  color: #5d4cc7;
+  background: #e8f2ed;
+  color: #2f7a56;
   font-weight: 700;
 }
 
@@ -283,7 +285,7 @@ body {
   place-items: center;
   border-radius: 7px;
   background: #fff;
-  color: #6554cb;
+  color: #2f7a56;
   font-size: 10px;
   font-weight: 700;
 }
@@ -320,7 +322,7 @@ body {
   position: absolute;
   top: 12px;
   right: 13px;
-  color: #927de9;
+  color: #70a68a;
   font-size: 16px;
 }
 
@@ -341,7 +343,7 @@ body {
   display: inline-flex;
   align-items: center;
   gap: 5px;
-  color: #6150ca;
+  color: #2f7a56;
   font-size: 10px;
   font-weight: 700;
 }
@@ -468,18 +470,18 @@ select {
   border-radius: 9px;
   background: #fff;
   padding: 0 12px;
-  color: #51449d;
+  color: #245e43;
   font-size: 11px;
   font-weight: 700;
   cursor: pointer;
 }
 
 .sign-out-button:hover {
-  background: #f6f4ff;
+  background: #edf5f1;
 }
 
 .sign-out-button:focus-visible {
-  outline: 3px solid rgb(101 84 203 / 30%);
+  outline: 3px solid rgb(47 122 86 / 30%);
   outline-offset: 2px;
 }
 
@@ -548,7 +550,7 @@ select {
 
 .eyebrow {
   margin: 0 0 9px;
-  color: #9287ce;
+  color: #70a68a;
   font-size: 9px;
   font-weight: 750;
   letter-spacing: 1.35px;
@@ -584,17 +586,17 @@ select {
   justify-content: center;
   gap: 8px;
   border-radius: 9px;
-  background: #6554cb;
+  background: #2f7a56;
   padding: 0 14px;
   color: #fff;
   font-size: 11px;
   font-weight: 650;
-  box-shadow: 0 4px 10px rgb(93 76 197 / 15%);
+  box-shadow: 0 4px 10px rgb(47 122 86 / 15%);
   transition: background 130ms ease, transform 130ms ease;
 }
 
 .button-primary:hover {
-  background: #5140b7;
+  background: #245e43;
   transform: translateY(-1px);
 }
 
@@ -706,7 +708,7 @@ select {
 }
 
 .module-card:hover {
-  border-color: #d9d3fa;
+  border-color: #dcebe3;
   box-shadow: 0 8px 22px rgb(42 36 88 / 6%);
   transform: translateY(-2px);
 }
@@ -770,7 +772,7 @@ select {
   align-items: center;
   gap: 6px;
   margin-top: auto;
-  color: #5f4ec5;
+  color: #2f7a56;
   font-size: 9px;
   font-weight: 700;
 }
@@ -849,11 +851,11 @@ select {
 
 .week-day.today > span,
 .week-day.today > strong {
-  color: #5f4ec5;
+  color: #2f7a56;
 }
 
 .week-day.today > strong {
-  background: #efedff;
+  background: #edf5f1;
 }
 
 .week-day > small {
@@ -882,8 +884,8 @@ select {
 .tip-card {
   position: relative;
   overflow: hidden;
-  border-color: #e8e3ff;
-  background: linear-gradient(135deg, #f5f2ff, #fbfaff 70%);
+  border-color: #dcebe3;
+  background: linear-gradient(135deg, #edf5f1, #f7faf8 70%);
   padding: 15px 17px;
 }
 
@@ -891,7 +893,7 @@ select {
   position: absolute;
   top: 13px;
   right: 15px;
-  color: #b4a7ee;
+  color: #70a68a;
   font-size: 20px;
 }
 
@@ -959,13 +961,13 @@ select {
 }
 
 .blue {
-  background: #edf3ff;
-  color: #5277cf;
+ background: #edf5f1;
+ color: #2f7a56;
 }
 
 .violet {
-  background: #f0edff;
-  color: #7561ce;
+  background: #edf5f1;
+ color: #2f7a56;
 }
 
 .teal {
@@ -991,13 +993,13 @@ select {
 }
 
 .nav-product-icon.blue {
-  background: #edf3ff;
-  color: #5277cf;
+ background: #edf5f1;
+ color: #2f7a56;
 }
 
 .nav-product-icon.violet {
-  background: #f0edff;
-  color: #7561ce;
+  background: #edf5f1;
+ color: #2f7a56;
 }
 
 .nav-product-icon.teal {
@@ -1177,7 +1179,7 @@ select {
   min-height: 100vh;
   justify-content: center;
   background:
-    radial-gradient(ellipse at 50% 0%, rgb(238 235 255 / 58%), transparent 42%),
+    radial-gradient(ellipse at 50% 0%, rgb(220 238 229 / 72%), transparent 42%),
     var(--canvas);
   padding: 25px 24px 20px;
 }
@@ -1230,7 +1232,7 @@ select {
   align-items: center;
   gap: 7px;
   margin: 0 0 11px;
-  color: #8174c3;
+  color: #2f7a56;
   font-size: 9px;
   font-weight: 800;
   letter-spacing: 1.2px;
@@ -1307,12 +1309,12 @@ select {
 }
 
 .auth-register-option:hover {
-  border-color: #bcb3eb;
+  border-color: #70a68a;
   background: #fcfbff;
 }
 
 .auth-register-option:focus-visible {
-  outline: 3px solid rgb(101 84 203 / 24%);
+  outline: 3px solid rgb(47 122 86 / 24%);
   outline-offset: 2px;
 }
 
@@ -1323,7 +1325,7 @@ select {
   flex: 0 0 auto;
   place-items: center;
   border-radius: 11px;
-  background: #f0edff;
+  background: #edf5f1;
   color: #7561ce;
   font-size: 17px;
 }
@@ -1396,8 +1398,8 @@ select {
 
 .auth-field input:focus,
 .auth-field select:focus {
-  border-color: #887bd5;
-  box-shadow: 0 0 0 3px rgb(101 84 203 / 10%);
+  border-color: #70a68a;
+  box-shadow: 0 0 0 3px rgb(47 122 86 / 10%);
 }
 
 .auth-field > small {
@@ -1428,8 +1430,8 @@ select {
 }
 
 .auth-choice.selected {
-  border-color: #887bd5;
-  background: #f8f6ff;
+  border-color: #70a68a;
+  background: #edf5f1;
 }
 
 .auth-choice input {
@@ -1450,19 +1452,19 @@ select {
 }
 
 .auth-choice input:checked + .auth-radio {
-  border-color: #6554cb;
+ border-color: #2f7a56;
 }
 
 .auth-choice input:checked + .auth-radio::after {
   width: 8px;
   height: 8px;
   border-radius: 50%;
-  background: #6554cb;
+  background: #2f7a56;
   content: "";
 }
 
 .auth-choice input:focus-visible + .auth-radio {
-  outline: 3px solid rgb(101 84 203 / 22%);
+  outline: 3px solid rgb(47 122 86 / 22%);
   outline-offset: 2px;
 }
 
@@ -1497,7 +1499,7 @@ select {
   width: 16px;
   height: 16px;
   flex: 0 0 auto;
-  accent-color: #6554cb;
+  accent-color: #2f7a56;
 }
 
 .auth-self-manager span {
@@ -1520,7 +1522,7 @@ select {
   border: 0;
   background: none;
   padding: 0;
-  color: #6554cb;
+  color: #2f7a56;
   font: inherit;
   font-size: 11px;
   font-weight: 700;
@@ -1528,7 +1530,7 @@ select {
 }
 
 .auth-text-button:hover {
-  color: #4e3db5;
+  color: #245e43;
   text-decoration: underline;
 }
 
@@ -1540,11 +1542,11 @@ select {
 
 .auth-message {
   margin: 0 0 14px;
-  border: 1px solid #e8e3fb;
+  border: 1px solid #dcebe3;
   border-radius: 9px;
-  background: #f8f6ff;
+  background: #edf5f1;
   padding: 10px 12px;
-  color: #51449d;
+  color: #245e43;
   font-size: 11px;
   line-height: 1.5;
 }
@@ -1558,7 +1560,7 @@ select {
   gap: 8px;
   border: 0;
   border-radius: 11px;
-  background: #6554cb;
+  background: #2f7a56;
   color: #fff;
   font: inherit;
   font-size: 13px;
@@ -1568,12 +1570,12 @@ select {
 }
 
 .auth-submit:hover {
-  background: #5544bd;
+  background: #245e43;
 }
 
 .auth-submit:focus-visible,
 .auth-text-button:focus-visible {
-  outline: 3px solid rgb(101 84 203 / 30%);
+ outline: 3px solid rgb(47 122 86 / 30%);
   outline-offset: 3px;
 }
 
@@ -1606,7 +1608,7 @@ select {
 }
 
 .auth-footer > span {
-  color: #b4a7ee;
+  color: #70a68a;
   font-size: 13px;
 }
 
@@ -1625,7 +1627,7 @@ select {
 
 .leave-eyebrow {
   margin: 0 0 7px;
-  color: #8174c3;
+  color: #2f7a56;
   font-size: 9px;
   font-weight: 800;
   letter-spacing: 1.1px;
@@ -1657,7 +1659,7 @@ select {
   gap: 7px;
   border: 0;
   border-radius: 9px;
-  background: #6554cb;
+  background: #2f7a56;
   padding: 0 14px;
   color: #fff;
   font: inherit;
@@ -1668,14 +1670,14 @@ select {
 }
 
 .leave-request-button:hover {
-  background: #5544bd;
+  background: #245e43;
 }
 
 .leave-request-button:focus-visible,
 .leave-calendar-toolbar button:focus-visible,
 .leave-more:focus-visible,
 .leave-modal-close:focus-visible {
-  outline: 3px solid rgb(101 84 203 / 25%);
+  outline: 3px solid rgb(47 122 86 / 25%);
   outline-offset: 2px;
 }
 
@@ -1767,7 +1769,7 @@ select {
 }
 
 .leave-legend-approved {
-  background: #dfe2e8;
+  background: #dcebe3;
 }
 
 .leave-legend-pending {
@@ -1846,7 +1848,7 @@ select {
 
 .leave-today-label {
   border-radius: 8px;
-  background: #f0edff;
+  background: #edf5f1;
   padding: 2px 5px;
   color: #5c4bc0;
   font-size: 7px;
@@ -1991,8 +1993,8 @@ select {
 }
 
 .leave-request-form input:focus {
-  border-color: #887bd5;
-  outline: 3px solid rgb(101 84 203 / 10%);
+  border-color: #70a68a;
+  outline: 3px solid rgb(47 122 86 / 10%);
 }
 
 .leave-submit-button {

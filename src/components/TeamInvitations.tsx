@@ -211,7 +211,7 @@ export default function TeamInvitations({
   return (
     <section className="space-y-4">
       <div>
-        <h2 className="text-lg font-semibold text-slate-900">{title}</h2>
+        <h2 className="text-lg font-semibold text-emerald-950">{title}</h2>
         <p className="mt-1 text-sm text-slate-600">
           View, regenerate, edit or revoke the codes you have shared.
         </p>
@@ -221,7 +221,7 @@ export default function TeamInvitations({
       </div>
 
       {message && (
-        <p className="rounded-lg bg-violet-50 p-3 text-sm text-violet-900" role="status">{message}</p>
+        <p className="rounded-lg bg-emerald-50 p-3 text-sm text-emerald-900" role="status">{message}</p>
       )}
 
       {selectToView && groupedInvitations.length > 0 && (
@@ -247,7 +247,7 @@ export default function TeamInvitations({
             </select>
           </label>
           <button
-            className="min-h-11 rounded-lg bg-violet-700 px-4 py-2 text-sm font-semibold text-white hover:bg-violet-800 disabled:cursor-not-allowed disabled:opacity-60"
+            className="min-h-11 rounded-lg bg-emerald-700 px-4 py-2 text-sm font-semibold text-white hover:bg-emerald-800 disabled:cursor-not-allowed disabled:opacity-60"
             disabled={!selectedInvitationGroup}
             onClick={() => { setViewedInvitationId(selectedInvitationGroup?.current.id ?? ""); setEditing(null); setMessage(""); }}
             type="button"
@@ -259,7 +259,7 @@ export default function TeamInvitations({
 
       {editing && (
         <form
-          className="grid gap-4 rounded-xl border border-violet-200 bg-violet-50/40 p-5 md:grid-cols-3"
+          className="grid gap-4 rounded-xl border border-emerald-200 bg-emerald-50/40 p-5 md:grid-cols-3"
           onSubmit={saveEdit}
         >
           <label className="text-sm font-medium text-slate-700">
@@ -303,7 +303,7 @@ export default function TeamInvitations({
           </p>
           <div className="flex gap-3 md:col-span-3">
             <button
-              className="min-h-11 rounded-lg bg-violet-700 px-4 text-sm font-semibold text-white hover:bg-violet-800 disabled:opacity-60"
+              className="min-h-11 rounded-lg bg-emerald-700 px-4 text-sm font-semibold text-white hover:bg-emerald-800 disabled:opacity-60"
               disabled={saving}
               type="submit"
             >
@@ -341,7 +341,7 @@ export default function TeamInvitations({
                 <Fragment key={group.current.id}>
                   <tr>
                     <td className="px-4 py-4">
-                      <strong className="block text-slate-900">{group.current.email ?? "—"}</strong>
+                      <strong className="block text-emerald-950">{group.current.email ?? "—"}</strong>
                       <span className="text-xs text-slate-500">
                         {roleLabels[group.current.jobRole ?? ""] ?? "Employee"} · {group.current.practiceName ?? "—"}
                       </span>
@@ -363,7 +363,7 @@ export default function TeamInvitations({
                     <td className="px-4 py-4 font-mono text-xs">
                       {group.current.code ? (
                         <span className="flex items-center gap-2">
-                          <code className="select-all font-semibold text-violet-800">{group.current.code}</code>
+                          <code className="select-all font-semibold text-emerald-800">{group.current.code}</code>
                           <button
                             className="link-button"
                             onClick={() => void copyCode(group.current.code as string)}

@@ -222,10 +222,10 @@ export default function AdminDashboard() {
     <main className="space-y-8">
       <div className="mx-auto max-w-7xl space-y-8">
         <section>
-          <p className="text-xs font-semibold uppercase tracking-[0.15em] text-violet-700">
+          <p className="text-xs font-semibold uppercase tracking-[0.15em] text-emerald-700">
             PLATFORM ADMIN
           </p>
-          <h1 className="mt-2 text-3xl font-semibold text-slate-900">Practice onboarding</h1>
+          <h1 className="mt-2 text-3xl font-semibold text-emerald-950">Practice onboarding</h1>
           <p className="mt-2 max-w-2xl text-sm leading-6 text-slate-600">
             Review practices whose employers have completed registration, see how many locations
             and accounts are linked, or invite another practice to Den Suite.
@@ -244,23 +244,23 @@ export default function AdminDashboard() {
             <section className="grid gap-4 sm:grid-cols-3" aria-label="Onboarding summary">
               <article className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
                 <p className="text-sm text-slate-500">Onboarded practice groups</p>
-                <p className="mt-2 text-3xl font-semibold text-slate-900">{practiceGroups.length}</p>
+                <p className="mt-2 text-3xl font-semibold text-emerald-950">{practiceGroups.length}</p>
               </article>
               <article className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
                 <p className="text-sm text-slate-500">Linked practice locations</p>
-                <p className="mt-2 text-3xl font-semibold text-slate-900">
+                <p className="mt-2 text-3xl font-semibold text-emerald-950">
                   {practiceGroups.reduce((total, group) => total + group.practiceCount, 0)}
                 </p>
               </article>
-              <article className="flex flex-col justify-between gap-3 rounded-2xl border border-violet-200 bg-violet-50 p-5">
+              <article className="flex flex-col justify-between gap-3 rounded-2xl border border-emerald-200 bg-emerald-50 p-5">
                 <div>
-                  <p className="text-sm font-semibold text-violet-950">Onboard a practice</p>
-                  <p className="mt-1 text-sm text-violet-900">
+                  <p className="text-sm font-semibold text-emerald-950">Onboard a practice</p>
+                  <p className="mt-1 text-sm text-emerald-900">
                     Email a secure, one-use employer registration code.
                   </p>
                 </div>
                 <Link
-                  className="inline-flex min-h-10 w-fit items-center rounded-lg bg-violet-700 px-4 text-sm font-semibold text-white hover:bg-violet-800"
+                  className="inline-flex min-h-10 w-fit items-center rounded-lg bg-emerald-700 px-4 text-sm font-semibold text-white hover:bg-emerald-800"
                   href="/admin/employers"
                 >
                   Create employer invitation
@@ -270,7 +270,7 @@ export default function AdminDashboard() {
 
             <section className="space-y-4">
               <div>
-                <h2 className="text-xl font-semibold text-slate-900">Registered practices</h2>
+                <h2 className="text-xl font-semibold text-emerald-950">Registered practices</h2>
                 <p className="mt-1 text-sm text-slate-600">
                   A profile is created when an invited employer completes registration.
                 </p>
@@ -282,12 +282,12 @@ export default function AdminDashboard() {
               )}
               {practiceGroups.length === 0 ? (
                 <div className="rounded-2xl border border-slate-200 bg-white p-8 text-center">
-                  <h3 className="font-semibold text-slate-900">No practices onboarded yet</h3>
+                  <h3 className="font-semibold text-emerald-950">No practices onboarded yet</h3>
                   <p className="mt-2 text-sm text-slate-600">
                     Employer invitations appear here after registration is completed.
                   </p>
                   <Link
-                    className="mt-4 inline-flex min-h-10 items-center rounded-lg bg-violet-700 px-4 text-sm font-semibold text-white hover:bg-violet-800"
+                    className="mt-4 inline-flex min-h-10 items-center rounded-lg bg-emerald-700 px-4 text-sm font-semibold text-white hover:bg-emerald-800"
                     href="/admin/employers"
                   >
                     Start onboarding
@@ -311,7 +311,7 @@ export default function AdminDashboard() {
                         <Fragment key={group.id}>
                         <tr>
                           <td className="px-5 py-4">
-                            <strong className="block text-slate-900">{group.name}</strong>
+                            <strong className="block text-emerald-950">{group.name}</strong>
                             <span className="block text-xs text-slate-500">
                               {group.practiceSetup === "SINGLE" ? "Single practice" : "Multiple practices"}
                             </span>
@@ -347,9 +347,9 @@ export default function AdminDashboard() {
                           </td>
                         </tr>
                         {editId === group.id && (
-                          <tr className="bg-violet-50">
+                          <tr className="bg-emerald-50">
                             <td className="px-5 py-4" colSpan={6}>
-                              <h3 className="text-sm font-semibold text-violet-950">
+                              <h3 className="text-sm font-semibold text-emerald-950">
                                 Edit license for {group.name}
                               </h3>
                               <label className="mt-3 block text-xs font-semibold text-slate-700">
@@ -388,7 +388,7 @@ export default function AdminDashboard() {
                               )}
                               <div className="mt-4 flex gap-3">
                                 <button
-                                  className="rounded-lg bg-violet-700 px-4 py-2 text-sm font-semibold text-white hover:bg-violet-800 disabled:opacity-50"
+                                  className="rounded-lg bg-emerald-700 px-4 py-2 text-sm font-semibold text-white hover:bg-emerald-800 disabled:opacity-50"
                                   disabled={
                                     updatingLicense === group.id ||
                                     (editSetup === group.practiceSetup && !(editSetup === "SINGLE" && locations.length > 1)) ||
@@ -413,7 +413,7 @@ export default function AdminDashboard() {
                         {managedId === group.id && (
                           <tr className="bg-slate-50">
                             <td className="px-5 py-4" colSpan={6}>
-                              <h3 className="text-sm font-semibold text-slate-900">
+                              <h3 className="text-sm font-semibold text-emerald-950">
                                 Codes shared with {group.name}
                               </h3>
                               <p className="mt-1 text-xs text-slate-500">
@@ -460,7 +460,7 @@ export default function AdminDashboard() {
                                         <td className="py-2 pr-4">
                                           {code.code ? (
                                             <span className="flex items-center gap-2">
-                                              <code className="break-all font-semibold text-slate-900">{code.code}</code>
+                                              <code className="break-all font-semibold text-emerald-950">{code.code}</code>
                                               <button
                                                 className="link-button"
                                                 onClick={() => void navigator.clipboard.writeText(code.code ?? "")}

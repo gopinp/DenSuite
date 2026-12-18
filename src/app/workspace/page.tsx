@@ -22,7 +22,7 @@ const modules: {
     description: "Team profiles, holiday requests, and staff records.",
     href: "/hr/employees",
     icon: "staff",
-    tone: "violet",
+    tone: "emerald",
     status: "Team hub",
   },
   {
@@ -124,7 +124,7 @@ export default function HomePage() {
               <span className="overview-foot">Across 3 surgeries</span>
             </article>
             <article className="overview-card">
-              <span className="overview-icon violet"><Icon name="staff" /></span>
+              <span className="overview-icon emerald"><Icon name="staff" /></span>
               <div><p>Holiday requests</p><strong>3 <small>to review</small></strong></div>
               <Link href="/hr/leave" className="overview-link">Review requests <Icon name="arrow" size={14} /></Link>
             </article>
